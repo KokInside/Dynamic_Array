@@ -77,14 +77,14 @@ public:
 	}
 
 	const T& operator[] (const size_t index) const {
-		if (index >= size_ || index < 0) {
+		if (index >= size_) {
 			throw std::out_of_range("Index out of range");
 		}
 		return array[index];
 	}
 
 	T& operator[] (const size_t index) {
-		if (index >= size_ || index < 0) {
+		if (index >= size_) {
 			throw std::out_of_range("Index out of range");
 		}
 		return array[index];
@@ -164,9 +164,6 @@ public:
 private:
 
 	void grow(size_t newCapacity = 0) {
-		if (newCapacity < 0) {
-			throw std::invalid_argument("Negative capacity");
-		}
 
 		size_t targetCapacity = newCapacity ? newCapacity : (size_ * 2 > initialSize ? size_ * 2 : initialSize);
 

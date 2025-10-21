@@ -22,7 +22,7 @@ public:
 		}
 	}
 
-	// корирование =
+	// корирования =
 	dynamicArray& operator= (const dynamicArray& other) {
 		if (this != &other) {
 			delete[] array;
@@ -63,7 +63,7 @@ public:
 	}
 
 	T& back() const {
-		if (size_ <= 0) {
+		if (size_ == 0) {
 			std::abort();
 		}
 		return array[size_ - 1];
@@ -146,6 +146,14 @@ public:
 
 	const T* cend() const {
 		return array + size_;
+	}
+
+	T* data() {
+		return array;
+	}
+
+	const T* data() const {
+		return array;
 	}
 
 	~dynamicArray() {
